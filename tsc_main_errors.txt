@@ -1,0 +1,5 @@
+﻿src/app/consultation/[id]/page.tsx(108,57): error TS2339: Property 'error' does not exist on type '{ success: boolean; data: { record: { id: string; updatedAt: Date; bloodGroup: string | null; allergies: string[]; criticalHistory: string[]; treatments: string[]; userId: string; }; consultation: { ...; }; }; } | { ...; }'.
+  Property 'error' does not exist on type '{ success: boolean; data: { record: { id: string; updatedAt: Date; bloodGroup: string | null; allergies: string[]; criticalHistory: string[]; treatments: string[]; userId: string; }; consultation: { ...; }; }; }'.
+src/app/dashboard/page.tsx(109,42): error TS18048: 'historyResult.data' is possibly 'undefined'.
+src/app/doctor/page.tsx(26,39): error TS18048: 'result.data' is possibly 'undefined'.
+src/lib/db.ts(6,29): error TS2559: Type '{ datasource: { url: string | undefined; }; }' has no properties in common with type 'Subset<PrismaClientOptions, PrismaClientOptions>'.

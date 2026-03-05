@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  patient
+  doctor
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  fullName      String?
+  password      String?
+  role          Role      @default(patient)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  medicalRecord MedicalRecord?
+  consultations Consultation[] @relation("PatientConsultations")
+  doctorConsultations Consultation[] @relation("DoctorConsultations")
+
+  @@map("users")
+}
+
+model MedicalRecord {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id])
+  bloodGroup      String?
+  allergies       String[]
+  criticalHistory String[]
+  treatments      String[]
+  updatedAt       DateTime @default(now()) @updatedAt
+
+  @@map("medical_records")
+}
+
+model Consultation {
+  id        String   @id @default(cuid())
+  patientId String
+  doctorId  String
+  patient   User     @relation("PatientConsultations", fields: [patientId], references: [id])
+  doctor    User     @relation("DoctorConsultations", fields: [doctorId], references: [id])
+  date      DateTime @default(now())
+  reason    String?
+  note      String?
+  signature String?
+  createdAt DateTime @default(now())
+
+  @@map("consultations")
+}
